@@ -57,6 +57,26 @@ footer{padding:30px 0 10px;color:var(--muted);font-size:14px;text-align:center}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--navy);box-shadow:0 -6px 20px rgba(0,0,0,.25);z-index:5}
 .bar a{flex:1;text-align:center;padding:13px 8px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px}
 .bar .c{background:var(--sun);color:#13283D}.bar .m{border:2px solid rgba(255,255,255,.55);color:#fff}
+button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;height:100%;align-items:flex-start}
+.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.more{color:var(--blue);font-weight:600;font-size:14px;margin-top:auto;padding-top:6px}
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,94vw);max-height:88vh;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(7,26,56,.75)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 20px 0}
+.dh h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.x{flex:none;border:0;background:var(--bg);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer}
+.db{padding:8px 20px 22px}
+.db p{color:var(--muted);margin:6px 0 14px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bg);display:block}
+.empty{background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.db .btn.main{display:block;text-align:center}
+@media (min-width:900px){.bar{left:50%;right:auto;transform:translateX(-50%);width:min(480px,90vw);bottom:16px;border-radius:999px;padding:8px}.bar a{padding:11px 8px}}
+.chips{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.sh{font-size:20px;margin:6px 0 12px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:6px}
+.certs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:block}
 </style>
 </head>
 <body>
@@ -81,17 +101,35 @@ footer{padding:30px 0 10px;color:var(--muted);font-size:14px;text-align:center}
     <h2 data-en="Our services" data-tl="Mga serbisyo namin">Our services</h2>
     <p class="sub" data-en="Everything for your gadgets, your wiring, and your smart home." data-tl="Lahat para sa gadget, wiring, at smart home mo.">Everything for your gadgets, your wiring, and your smart home.</p>
     <ul class="grid">
-<li class="card"><span class="ic" aria-hidden="true">💻</span><b data-en="Computers and laptops" data-tl="Computer at laptop">Computers and laptops</b><span class="d" data-en="Slow, won’t turn on, viruses, SSD or RAM upgrades, Windows installation." data-tl="Mabagal, ayaw mag-on, virus, palit ng SSD o RAM, install ng Windows.">Slow, won’t turn on, viruses, SSD or RAM upgrades, Windows installation.</span></li>
-<li class="card"><span class="ic" aria-hidden="true">🖨️</span><b data-en="Printers" data-tl="Printer">Printers</b><span class="d" data-en="Clogged, won’t print, paper jams, ink refills, cleaning and setup." data-tl="Barado, ayaw mag-print, paper jam, refill ng tinta, linis at set-up.">Clogged, won’t print, paper jams, ink refills, cleaning and setup.</span></li>
-<li class="card"><span class="ic" aria-hidden="true">📱</span><b data-en="Cellphones" data-tl="Cellphone">Cellphones</b><span class="d" data-en="Cracked screens, battery replacement, charging ports, software problems." data-tl="Basag na screen, palit ng battery, charging port, software problem.">Cracked screens, battery replacement, charging ports, software problems.</span></li>
-<li class="card"><span class="ic" aria-hidden="true">⚡</span><b data-en="Electrical" data-tl="Electrical">Electrical</b><span class="d" data-en="Wiring, outlets and switches, breakers, and finding shorts." data-tl="Wiring, outlet at switch, breaker, at pagtukoy ng short.">Wiring, outlets and switches, breakers, and finding shorts.</span></li>
-<li class="card"><span class="ic" aria-hidden="true">☀️</span><b data-en="Solar" data-tl="Solar">Solar</b><span class="d" data-en="Solar panel, inverter, and battery installation for homes and shops." data-tl="Pagkakabit ng solar panel, inverter, at battery para sa bahay o tindahan.">Solar panel, inverter, and battery installation for homes and shops.</span></li>
-<li class="card"><span class="ic" aria-hidden="true">📹</span><b data-en="CCTV installation" data-tl="CCTV installation">CCTV installation</b><span class="d" data-en="Camera setup, wiring, DVR/NVR, and phone viewing for homes and businesses." data-tl="Pagkakabit ng camera, wiring, DVR/NVR, at panonood sa phone para sa bahay at negosyo.">Camera setup, wiring, DVR/NVR, and phone viewing for homes and businesses.</span></li>
-<li class="card"><span class="ic" aria-hidden="true">🗄️</span><b data-en="Modular cabinets" data-tl="Modular cabinet">Modular cabinets</b><span class="d" data-en="Custom-built kitchen, closet, and storage cabinets made to fit your space." data-tl="Custom na kabinet para sa kusina, closet, at imbakan, gawa ayon sa sukat ng espasyo mo.">Custom-built kitchen, closet, and storage cabinets made to fit your space.</span></li>
-<li class="card"><span class="ic" aria-hidden="true">💡</span><b data-en="Lighting" data-tl="Lighting">Lighting</b><span class="d" data-en="LED lighting installation for homes, shops, and outdoor areas." data-tl="Pagkakabit ng LED na ilaw para sa bahay, tindahan, at labas.">LED lighting installation for homes, shops, and outdoor areas.</span></li>
-<li class="card"><span class="ic" aria-hidden="true">🎛️</span><b data-en="Lighting control" data-tl="Lighting control">Lighting control</b><span class="d" data-en="Dimmers, smart switches, timers, and sensors so lights work the way you want." data-tl="Dimmer, smart switch, timer, at sensor para gumana ang ilaw ayon sa gusto mo.">Dimmers, smart switches, timers, and sensors so lights work the way you want.</span></li>
-<li class="card"><span class="ic" aria-hidden="true">🏠</span><b data-en="Home automation" data-tl="Home automation">Home automation</b><span class="d" data-en="Control lights, appliances, and cameras from your phone or by voice." data-tl="Kontrolin ang ilaw, appliance, at camera gamit ang phone o boses.">Control lights, appliances, and cameras from your phone or by voice.</span></li>
+<li><button type="button" class="card" data-svc="computers"><span class="ic" aria-hidden="true">💻</span><b data-en="Computers and laptops" data-tl="Computer at laptop">Computers and laptops</b><span class="d" data-en="Slow, won’t turn on, viruses, SSD or RAM upgrades, Windows installation." data-tl="Mabagal, ayaw mag-on, virus, palit ng SSD o RAM, install ng Windows.">Slow, won’t turn on, viruses, SSD or RAM upgrades, Windows installation.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
+<li><button type="button" class="card" data-svc="printers"><span class="ic" aria-hidden="true">🖨️</span><b data-en="Printers" data-tl="Printer">Printers</b><span class="d" data-en="Clogged, won’t print, paper jams, ink refills, cleaning and setup." data-tl="Barado, ayaw mag-print, paper jam, refill ng tinta, linis at set-up.">Clogged, won’t print, paper jams, ink refills, cleaning and setup.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
+<li><button type="button" class="card" data-svc="cellphones"><span class="ic" aria-hidden="true">📱</span><b data-en="Cellphones" data-tl="Cellphone">Cellphones</b><span class="d" data-en="Cracked screens, battery replacement, charging ports, software problems." data-tl="Basag na screen, palit ng battery, charging port, software problem.">Cracked screens, battery replacement, charging ports, software problems.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
+<li><button type="button" class="card" data-svc="electrical"><span class="ic" aria-hidden="true">⚡</span><b data-en="Electrical" data-tl="Electrical">Electrical</b><span class="d" data-en="Wiring, outlets and switches, breakers, and finding shorts." data-tl="Wiring, outlet at switch, breaker, at pagtukoy ng short.">Wiring, outlets and switches, breakers, and finding shorts.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
+<li><button type="button" class="card" data-svc="solar"><span class="ic" aria-hidden="true">☀️</span><b data-en="Solar" data-tl="Solar">Solar</b><span class="d" data-en="Solar panel, inverter, and battery installation for homes and shops." data-tl="Pagkakabit ng solar panel, inverter, at battery para sa bahay o tindahan.">Solar panel, inverter, and battery installation for homes and shops.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
+<li><button type="button" class="card" data-svc="cctv"><span class="ic" aria-hidden="true">📹</span><b data-en="CCTV installation" data-tl="CCTV installation">CCTV installation</b><span class="d" data-en="Camera setup, wiring, DVR/NVR, and phone viewing for homes and businesses." data-tl="Pagkakabit ng camera, wiring, DVR/NVR, at panonood sa phone para sa bahay at negosyo.">Camera setup, wiring, DVR/NVR, and phone viewing for homes and businesses.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
+<li><button type="button" class="card" data-svc="cabinets"><span class="ic" aria-hidden="true">🗄️</span><b data-en="Modular cabinets" data-tl="Modular cabinet">Modular cabinets</b><span class="d" data-en="Custom-built kitchen, closet, and storage cabinets made to fit your space." data-tl="Custom na kabinet para sa kusina, closet, at imbakan, gawa ayon sa sukat ng espasyo mo.">Custom-built kitchen, closet, and storage cabinets made to fit your space.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
+<li><button type="button" class="card" data-svc="lighting"><span class="ic" aria-hidden="true">💡</span><b data-en="Lighting" data-tl="Lighting">Lighting</b><span class="d" data-en="LED lighting installation for homes, shops, and outdoor areas." data-tl="Pagkakabit ng LED na ilaw para sa bahay, tindahan, at labas.">LED lighting installation for homes, shops, and outdoor areas.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
+<li><button type="button" class="card" data-svc="control"><span class="ic" aria-hidden="true">🎛️</span><b data-en="Lighting control" data-tl="Lighting control">Lighting control</b><span class="d" data-en="Dimmers, smart switches, timers, and sensors so lights work the way you want." data-tl="Dimmer, smart switch, timer, at sensor para gumana ang ilaw ayon sa gusto mo.">Dimmers, smart switches, timers, and sensors so lights work the way you want.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
+<li><button type="button" class="card" data-svc="automation"><span class="ic" aria-hidden="true">🏠</span><b data-en="Home automation" data-tl="Home automation">Home automation</b><span class="d" data-en="Control lights, appliances, and cameras from your phone or by voice." data-tl="Kontrolin ang ilaw, appliance, at camera gamit ang phone o boses.">Control lights, appliances, and cameras from your phone or by voice.</span><span class="more" data-en="See our projects →" data-tl="Tingnan ang mga proyekto →">See our projects →</span></button></li>
     </ul>
+  </section>
+
+  <section id="skills">
+    <h2 data-en="Skills and certificates" data-tl="Skills at certificates">Skills and certificates</h2>
+    <p class="sub" data-en="What we do best, and the training behind it." data-tl="Ang mga kaya naming gawin, at ang training sa likod nito.">What we do best, and the training behind it.</p>
+    <ul class="chips">
+<li data-en="Hardware repair" data-tl="Pag-aayos ng hardware">Hardware repair</li>
+<li data-en="Troubleshooting" data-tl="Pagtukoy ng sira">Troubleshooting</li>
+<li data-en="Windows setup" data-tl="Pag-install ng Windows">Windows setup</li>
+<li data-en="Electrical wiring" data-tl="Electrical wiring">Electrical wiring</li>
+<li data-en="Solar installation" data-tl="Pagkakabit ng solar">Solar installation</li>
+<li data-en="CCTV setup" data-tl="Pagkakabit ng CCTV">CCTV setup</li>
+<li data-en="Cabinet building" data-tl="Paggawa ng kabinet">Cabinet building</li>
+<li data-en="Smart home setup" data-tl="Smart home setup">Smart home setup</li>
+    </ul>
+    <h3 class="sh" data-en="Certificates" data-tl="Mga certificate">Certificates</h3>
+    <div class="certs" id="certs"></div>
+    <div class="empty" id="certempty" hidden data-en="Certificates will be added here soon." data-tl="Idadagdag dito ang mga certificate sa lalong madaling panahon.">Certificates will be added here soon.</div>
   </section>
 
   <section id="why">
@@ -121,6 +159,15 @@ footer{padding:30px 0 10px;color:var(--muted);font-size:14px;text-align:center}
   <footer>&copy; 2026 Khurt Isaiah Repairs and Services. <span data-en="All rights reserved." data-tl="Lahat ng karapatan ay nakalaan.">All rights reserved.</span></footer>
 </main>
 
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><h3 id="dt"></h3><button type="button" class="x" id="dx" aria-label="Close">×</button></div>
+  <div class="db">
+    <p id="dd"></p>
+    <div class="gal" id="gal"></div>
+    <div class="empty" id="emp" hidden data-en="Photos of our past projects for this service are coming soon. Message us and we’ll show you our work." data-tl="Parating pa ang mga litrato ng mga nagawa naming proyekto para dito. Mag-message sa amin at ipapakita namin ang trabaho namin.">Photos of our past projects for this service are coming soon. Message us and we’ll show you our work.</div>
+    <a class="btn main" href="https://m.me/KhurtIsaiahRepairServices" target="_blank" rel="noopener" data-en="Ask about this service" data-tl="Magtanong tungkol dito">Ask about this service</a>
+  </div>
+</dialog>
 <nav class="bar" aria-label="Quick contact">
   <a class="c" href="tel:+639659002268" data-en="Call us" data-tl="Tumawag">Call us</a>
   <a class="m" href="https://m.me/KhurtIsaiahRepairServices" target="_blank" rel="noopener">Messenger</a>
@@ -137,6 +184,34 @@ try{localStorage.setItem('lang',l);}catch(e){}
 btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});});
 var s=null;try{s=localStorage.getItem('lang');}catch(e){}
 if(s==='tl')setLang('tl');
+})();
+</script>
+<script>
+// Add photo filenames here for each service, e.g. cctv:["cctv-1.jpg","cctv-2.jpg"]
+var GALLERY={computers:[],printers:[],cellphones:[],electrical:[],solar:[],cctv:[],cabinets:[],lighting:[],control:[],automation:[]};
+(function(){
+var dlg=document.getElementById('dlg'),gal=document.getElementById('gal'),emp=document.getElementById('emp');
+document.querySelectorAll('button.card').forEach(function(c){
+c.addEventListener('click',function(){
+document.getElementById('dt').textContent=c.querySelector('b').textContent;
+document.getElementById('dd').textContent=c.querySelector('.d').textContent;
+var list=GALLERY[c.getAttribute('data-svc')]||[];
+gal.innerHTML='';
+list.forEach(function(f){var i=document.createElement('img');i.src=f;i.loading='lazy';i.alt=c.querySelector('b').textContent;gal.appendChild(i);});
+emp.hidden=list.length>0;
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+});});
+document.getElementById('dx').addEventListener('click',function(){dlg.close();});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+})();
+</script>
+<script>
+// Add certificate photo filenames here, e.g. var CERTS=["cert-1.jpg","cert-2.jpg"];
+var CERTS=[];
+(function(){
+var box=document.getElementById('certs');
+CERTS.forEach(function(f){var a=document.createElement('a');a.href=f;a.target='_blank';a.rel='noopener';var i=document.createElement('img');i.src=f;i.loading='lazy';i.alt='Certificate';a.appendChild(i);box.appendChild(a);});
+document.getElementById('certempty').hidden=CERTS.length>0;
 })();
 </script>
 </body>
